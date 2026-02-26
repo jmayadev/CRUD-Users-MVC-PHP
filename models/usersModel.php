@@ -11,7 +11,7 @@ class UsersModel
 {
     private const ALLOWED_TABLES = ['Users'];
 
-    private const ALLOWED_COLUMNS = ['id', 'nombre', 'apellidos', 'telefono', 'email'];
+    private const ALLOWED_COLUMNS = ['id', 'name', 'surname', 'username', 'pass', 'rol'];
 
     private readonly PDO $db;
 
@@ -67,7 +67,7 @@ class UsersModel
      */
     public function listar(): array
     {
-        $stmt = $this->db->query("SELECT * FROM Users");
+        $stmt = $this->db->query("SELECT id, name, surname, username, rol FROM Users");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -148,7 +148,7 @@ class UsersModel
     {
         $this->validarTabla($tabla);
 
-        $sql = "SELECT * FROM $tabla WHERE $condicion";
+        $sql = "SELECT id, name, surname, username, pass, rol FROM $tabla WHERE $condicion";
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
         return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;

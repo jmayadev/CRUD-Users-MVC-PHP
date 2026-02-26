@@ -50,21 +50,23 @@ class UsersController
     public function crear(): void
     {
         if (isset($_POST['btn'])) {
-            $nombre = trim($_POST['nombre']);
-            $apellidos = trim($_POST['apellidos']);
-            $telefono = trim($_POST['telefono']);
-            $email = trim($_POST['email']);
+            $name = trim($_POST['name']);
+            $surname = trim($_POST['surname']);
+            $username = trim($_POST['username']);
+            $pass = trim($_POST['pass']);
+            $rol = trim($_POST['rol']);
 
-            if ($nombre === '' || $apellidos === '' || $telefono === '' || $email === '') {
+            if ($name === '' || $surname === '' || $username === '' || $pass === '' || $rol === '') {
                 header("Location: " . URLSITE . "index.php?m=nuevoUser");
                 exit;
             }
 
             $data = [
-                'nombre' => $nombre,
-                'apellidos' => $apellidos,
-                'telefono' => $telefono,
-                'email' => $email
+                'name' => $name,
+                'surname' => $surname,
+                'username' => $username,
+                'pass' => password_hash($pass, PASSWORD_DEFAULT),
+                'rol' => $rol
             ];
 
             $this->userModel->insertar("Users", $data);
@@ -101,22 +103,32 @@ class UsersController
             header("Location: " . URLSITE . "index.php?m=users");
             exit;
         }
-        $nombre = trim($_POST['nombre']);
-        $apellidos = trim($_POST['apellidos']);
-        $telefono = trim($_POST['telefono']);
-        $email = trim($_POST['email']);
+        $name = trim($_POST['name']);
+        $surname = trim($_POST['surname']);
+        $username = trim($_POST['username']);
+        $pass = trim($_POST['pass']);
+        $rol = trim($_POST['rol']);
 
-        if ($nombre === '' || $apellidos === '' || $telefono === '' || $email === '') {
+        if ($name === '' || $surname === '' || $username === '' || $rol === '') {
             header("Location: " . URLSITE . "index.php?m=editar&id=" . $id);
             exit;
         }
 
-        $data = [
-            'nombre' => $nombre,
-            'apellidos' => $apellidos,
-            'telefono' => $telefono,
-            'email' => $email
-        ];
+        $data = match (true) {
+            $pass !== '' => [
+                'name' => $name,
+                'surname' => $surname,
+                'username' => $username,
+                'pass' => password_hash($pass, PASSWORD_DEFAULT),
+                'rol' => $rol
+            ],
+            default     => [
+                'name' => $name,
+                'surname' => $surname,
+                'username' => $username,
+                'rol' => $rol
+            ]
+        };
 
         $this->userModel->actualizar("Users", $data, $id);
         header("Location: " . URLSITE . "index.php?m=users");

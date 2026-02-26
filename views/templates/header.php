@@ -18,6 +18,9 @@
                         <li class="nav-item"><a class="nav-link" href="<?php echo URLSITE; ?>index.php?m=users">Usuarios</a></li>
                         <li class="nav-item"><a class="nav-link text-primary fw-bold" href="<?php echo URLSITE; ?>index.php?m=nuevoUser">+ Crear Usuario</a></li>
                     </ul>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link text-danger fw-bold" href="<?php echo URLSITE; ?>index.php?m=logout">Logout</a></li>
+                    </ul>
                 </div>
             </nav>
         </div>
