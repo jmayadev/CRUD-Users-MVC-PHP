@@ -1,6 +1,12 @@
 <?php
 require_once(__DIR__ . "/templates/header.php");
 ?>
+<?php 
+if(!$_SESSION['user']['rol'] === 'admin') {
+    header("Location: " . URLSITE . "index.php?m=index");
+    exit;
+}
+?>
 <div class="row justify-content-center">
     <div class="col-md-6">
         <h2>Editar Usuario</h2>

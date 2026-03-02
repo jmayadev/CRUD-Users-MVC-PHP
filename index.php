@@ -5,6 +5,7 @@ require_once __DIR__ . "/config.php";
 session_start();
 
 require_once __DIR__ . "/controllers/UsersController.php";
+require_once __DIR__ . "/controllers/HorarioController.php";
 require_once __DIR__ . "/controllers/LoginController.php";
 
 $rutas = require __DIR__ . "/routes.php";
